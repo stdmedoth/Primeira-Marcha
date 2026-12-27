@@ -16,7 +16,7 @@ O dono do app faz estes passos. O chat orienta, um de cada vez, e nunca pede cha
 5. Em **Settings > Pages > Source**, escolha **GitHub Actions**.
 6. Em **Actions**, rode "Publicar o site do app" e depois "Gerar APK". O `app.apk` aparece em **Releases**; o `app.aab`, para a Play Store, no fim da página da execução.
 
-**A página e o README.** O site publicado tem a apresentação, o app para o navegador em `/app/` e a política de privacidade. Os endereços do repositório são preenchidos sozinhos. No `README.md`, troque `SEU-USUARIO` nas duas últimas linhas. Depois, no alto da página do repositório, em **About**, cole o endereço do site, e em **Settings > General > Social preview**, envie `docs/img/capa.png`: é a imagem que aparece quando alguém compartilha o link.
+**A página e o README.** O site publicado tem a apresentação, o app para o navegador em `/app/` e a política de privacidade. Os endereços do repositório são preenchidos sozinhos. Se o repositório mudar de nome ou de dono, troque o endereço nas duas últimas linhas do `README.md`. No alto da página do repositório, em **About**, cole o endereço do site, e em **Settings > General > Social preview**, envie `docs/img/capa.png`: é a imagem que aparece quando alguém compartilha o link.
 
 A apresentação é escrita em `web/site/inicio.js`. A pasta `site/` é gerada: rode `node build.mjs` antes de enviar. O site abre partes do app por endereço: `/app/#modulo/sinais`, `#placas`, `#simulado`, `#raio`, `#caderno`.
 
