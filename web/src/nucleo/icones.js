@@ -1,0 +1,11 @@
+// Ícones de traço, 24 por 24. Uso: ic('casa') ou ic('casa', 18).
+const D = {
+  raio: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>', caderno: '<path d="M7 3h12v18H7zM4 7h4M4 12h4M4 17h4M11 8l4 4M15 8l-4 4M11 16h5"/>',
+  casa: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', livro: '<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19"/>',
+  alvo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/>', grade: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>', barras: '<path d="M5 20v-7M12 20V5M19 20v-11"/>',
+  volta: '<path d="M15 5l-7 7 7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', ajuste: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/>',
+  cadeado: '<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 017 0v3"/>', relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>', bandeira: '<path d="M6 21V4M6 5h11l-2.500 4L17 13H6"/>', lista: '<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',
+  volta2: '<path d="M4 12a8 8 0 108-8c-3 0-5 1-7 3M5 3v4h4"/>', chama: '<path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 2-7 2 1 3 2 4 4 1-2 1-5 0-8z"/>', estrela: '<path d="M12 4l2.500 5.200 5.500.8-4 4 1 5.600-5-2.700-5 2.700 1-5.600-4-4 5.500-.8z"/>', rota: '<circle cx="6" cy="5" r="2.200"/><circle cx="6" cy="19" r="2.200"/><circle cx="18" cy="12" r="2.200"/><path d="M8.200 5H14a4 4 0 014 4.800M15.800 12H10a4 4 0 00-4 4.800"/>',
+}
+export const ic = (k, s = 24) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${D[k]}</svg>`
+export const medalha = (n, cls = '') => { const [a, b] = [['#E3E8F4', '#C9D1E6'], ['#DDE4F2', '#A9B6D3'], ['#FFC445', '#F09A1A']][n]; return `<svg class="med ${cls} m${n}" viewBox="0 0 60 72" role="img" aria-label="${['Sem medalha', 'Medalha de prata', 'Medalha de ouro'][n]}"><path d="M16 2h12l6 22H22zM44 2H32l-6 22h12z" fill="${n ? '#3D50D8' : b}"/><circle cx="30" cy="46" r="22" fill="${b}"/><circle cx="30" cy="46" r="17" fill="${a}"/>${n ? '<path d="M30 35l3.300 6.900 7.500 1-5.500 5.200 1.400 7.500-6.700-3.700-6.700 3.700 1.400-7.500-5.500-5.200 7.500-1z" fill="#fff"/>' : ''}</svg>` }

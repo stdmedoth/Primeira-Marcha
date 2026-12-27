@@ -1,0 +1,6 @@
+@font-face { font-family: Figtree; src: url(@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2) format('woff2'); font-weight: 300 900 }
+@font-face { font-family: Bricolage; src: url(@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800 }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent }
+body { font: 400 17px/1.5 Figtree, system-ui, sans-serif; color: #171B3D; background: #fff; overflow-wrap: break-word }
+.marca { font: 700 20px Bricolage; letter-spacing: -.02em } h1 { font: 700 clamp(36px, 10vw, 60px)/1.05 Bricolage; letter-spacing: -.03em; text-wrap: balance } footer { text-align: center; padding: 24px 20px 40px; font-size: 15px; color: #545B80 } footer a, a { color: #3246C8 }
+.b { display: inline-block; background: #171B3D; color: #fff; font-weight: 650; padding: 15px 28px; border-radius: 28px; text-decoration: none }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Desenho do ícone: um volante. A área que sempre aparece é o círculo central de 66 por 66. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#171B3D" android:strokeWidth="9" android:pathData="M54 29A25 25 0 1 1 53.99 29Z" />
+    <path android:strokeColor="#171B3D" android:strokeWidth="8" android:strokeLineCap="butt" android:pathData="M30 52Q54 44 78 52M54 54V78" />
+    <path android:fillColor="#FF7A5C" android:strokeColor="#171B3D" android:strokeWidth="3.4" android:pathData="M54 45A8.500 8.500 0 1 1 53.99 45Z" />
+</vector>

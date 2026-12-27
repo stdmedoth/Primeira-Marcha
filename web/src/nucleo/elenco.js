@@ -1,0 +1,51 @@
+// O elenco do app. As partes de cada personagem vêm de elenco.json; aqui entram rosto, braços e humor.
+// Humores: ok, feliz, triste, pensa, dorme. O movimento fica todo no CSS (só transform e opacity).
+import P from './elenco.json'
+const K = '#171B3D'
+const T = (d, s = K, w = 5) => `<path d="${d}" stroke="${s}" stroke-width="${w}"/>`, F = (d, f) => `<path d="${d}" fill="${f}" stroke="none"/>`, O = (x, y, a, b, f) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="none"/>`
+
+function olho([x, y], r, h, k, pele, lado) {
+  if (h === 'feliz') return T(`M${x - r * .9} ${y + r * .3}Q${x} ${y - r * 1.1} ${x + r * .9} ${y + r * .3}`, K, 4.5)
+  if (h === 'dorme') return T(`M${x - r * .9} ${y}Q${x} ${y + r * .9} ${x + r * .9} ${y}`, K, 4.5)
+  if (k === 'a') { const v = h === 'triste' ? 3 : 0; return O(x, y, r, r * 1.08, '#fff') + `<g class="b-iris">${O(x, y + v, r * .55, r * .6, K) + O(x + r * .2, y + v - r * .22, r * .17, r * .17, '#fff')}</g>` + (h === 'triste' ? F(`M${x - r * 1.15} ${y - r * 1.2}H${x + r * 1.15}V${y - (lado > 0 ? r * .05 : r * .75)}L${x - r * 1.15} ${y - (lado > 0 ? r * .75 : r * .05)}Z`, pele) : '') }
+  return `<g class="b-iris">${O(x, y, r * .62, r * .85, K) + O(x + r * .18, y - r * .3, r * .2, r * .2, '#fff')}</g>`
+}
+const testa = ([x, y], r, h, c, w, lado) => {
+  if (h === 'triste') return T(`M${x - r} ${y - r * (lado > 0 ? 1.85 : 1.25)}L${x + r} ${y - r * (lado > 0 ? 1.25 : 1.85)}`, c, w)
+  const u = h === 'feliz' ? -5 : h === 'pensa' && lado > 0 ? -6 : 0; return T(`M${x - 11} ${y - 15 + u}Q${x} ${y - 22 + u} ${x + 11} ${y - 15 + u}`, c, w)
+}
+function boca([x, y, w, c], h, clara) {
+  if (h === 'feliz') return `<g class="b-boca">${F(`M${x - w} ${y - 3}H${x + w}Q${x + w} ${y + w * 1.15} ${x} ${y + w * 1.15}Q${x - w} ${y + w * 1.15} ${x - w} ${y - 3}Z`, K) + O(x, y + w * .78, w * .5, w * .26, '#FF7A5C')}</g>`
+  if (h === 'dorme') return `<g class="b-boca">${O(x, y + 3, 4.5, 5.5, clara || c)}</g>`
+  return T(h === 'triste' ? `M${x - w * .8} ${y + 6}Q${x} ${y - 5} ${x + w * .8} ${y + 6}` : h === 'pensa' ? `M${x - w * .4} ${y + 3}L${x + w * .7} ${y}` : `M${x - w} ${y}Q${x} ${y + w * .8} ${x + w} ${y}`, clara || c)
+}
+/** Desenha um personagem. o: { h: humor, cab: só a cabeça, cls, nome } */
+export function boneco(id, o = {}) {
+  const p = P[id] || P.caio, h = o.h || 'ok', [cx, cy] = p.cab || [120, 152], cab = `class="b-cab" style="transform-origin:${cx}px ${cy}px"`
+  let bracos = '', frente = ''
+  if (p.bc && !o.cab) {
+    const [l, r, c, mao, y = 176] = p.bc, w = p.ac ? 20 : 22, M = (x, y) => p.ac ? '' : O(x, y, 13, 13, mao)
+    const baixo = T(`M${l} ${y}Q${l - 20} ${y + 22} ${l - 13} ${y + 48}`, c, w) + M(l - 13, y + 50), alto = T(`M${l} ${y}Q${l - 34} ${y - 6} ${l - 36} ${y - 44}`, c, w) + M(l - 36, y - 46), queixo = T(`M${l} ${y + 10}Q${l - 30} ${y + 34} ${l + 24} ${y + 8}`, c, w) + M(l + 28, y + 6)
+    const esq = `<g class="b-esq" style="transform-origin:${l}px ${y}px">${h === 'feliz' ? alto : h === 'pensa' ? queixo : baixo}</g>`
+    const dir = `<g class="b-dir" style="transform-origin:${r}px ${y}px">${p.pr ? T(`M${r} ${y}Q${r + 20} ${y + 30} 199 ${y + 8}`, c, w) + `<g class="b-obj">${p.pr}</g>` + O(199, y + 6, 13, 13, mao) : h === 'feliz' ? T(`M${r} ${y}Q${r + 34} ${y - 6} ${r + 36} ${y - 44}`, c, w) : T(`M${r} ${y}Q${r + 20} ${y + 22} ${r + 13} ${y + 48}`, c, w)}</g>`
+    if (h === 'pensa') { bracos = dir; frente = esq } else bracos = esq + dir
+  }
+  const e = p.o, um = e.length < 2, rosto = p.ros + `<g class="b-olhos" style="transform-origin:${cx}px ${e[0][1]}px">${e.map((q, i) => olho(q, p.er, h, p.ek, p.pele, um || i ? 1 : -1)).join('')}</g>`
+    + (p.br ? `<g class="b-testa">${e.map((q, i) => testa(q, p.er, h, p.br, p.bw, i ? 1 : -1)).join('')}</g>` : h === 'ok' ? p.lid || '' : h === 'triste' && !um ? e.map((q, i) => testa(q, p.er, h, K, 4.5, i ? 1 : -1)).join('') : '')
+  const b = p.bo ? boca(p.bo, h, p.bcl) : '', ex = h === 'feliz' && p.ef || p.ex || ''
+  const cabeca = `<g ${cab}>${rosto}${p.nz || ''}${p.bs ? '' : b}${p.hf || ''}${ex}${p.bs ? b : ''}</g>`
+  const tras = p.hb ? `<g ${cab}>${p.hb}</g>` : ''
+  const corpo = o.cab ? `${tras}${p.cor}${cabeca}` : `<ellipse class="b-som" cx="120" cy="272" rx="62" ry="7" fill="#171B3D" opacity=".14" stroke="none"/><g class="b-tudo">${p.rb ? `<g class="b-rabo">${p.rb}</g>` : ''}${p.per}<g class="b-ar">${tras}${p.ac ? p.cor + bracos : bracos + p.cor}${cabeca}${frente}</g></g>${h === 'dorme' ? '<g class="b-z"><path d="M186 40h16l-16 18h16M212 16h11l-11 13h11" stroke="#171B3D" stroke-width="4.5"/></g>' : ''}`
+  const seed = [...id].reduce((s, c) => s + c.charCodeAt(0), 0) % 40 / 10
+  return `<svg class="bon q-${id} h-${h} ${o.cls || ''}" style="--d:-${seed}s" viewBox="${o.cab ? '42 6 156 180' : '0 0 240 280'}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${o.nome ? `role="img" aria-label="${o.nome}"` : 'aria-hidden="true"'}>${corpo}</svg>`
+}
+
+/** Quem é quem: nome e uma linha. */
+export const QUEM = {
+  nina: ['Nina', 'Agente de trânsito'],
+  caio: ['Caio', 'Instrutor de direção'],
+  gil: ['Gil', 'Motociclista'],
+  vera: ['Vera', 'Advogada de trânsito'],
+  dora: ['Dora', 'Socorrista'],
+  raul: ['Seu Raul', 'Mecânico'],
+}
