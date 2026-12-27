@@ -9,22 +9,18 @@ Sem cadastro, sem anúncios e sem internet.
 
 </div>
 
-<br>
-
-<img align="right" width="270" src="docs/img/demo.gif" alt="Uma lição do app: o instrutor Caio explica quem passa primeiro no cruzamento, os carros andam na ordem certa e vem uma pergunta">
-
 ## Ensina antes de perguntar
 
 A maioria dos apps para a prova da CNH é um simulado atrás do outro. Você decora respostas, mas não entende a regra.
 
 Aqui é o contrário: **uma ideia por tela**, explicada em poucas linhas, com um exercício logo depois. Se a dúvida é quem passa no cruzamento, os carros andam na sua frente, na ordem certa.
 
+![Uma lição do app: o instrutor Caio explica quem passa primeiro no cruzamento, os carros andam na ordem certa e vem uma pergunta](docs/img/demo.gif)
+
 - **53 lições**, de 4 a 7 minutos
 - **542 perguntas** próprias, cada uma com o porquê da resposta e a fonte
 - **135 placas** em um catálogo com busca
 - **Simulado** com 30 questões, relógio e resultado por tema
-
-<br clear="right">
 
 ## Seis módulos, cada um com quem entende
 
@@ -89,6 +85,5 @@ App independente. Não tem ligação com o governo, com a Senatran nem com os De
 
 O que vem de terceiros está em [LICENCAS.md](LICENCAS.md).
 
-<!-- Troque SEU-USUARIO e, se for outro, o nome do repositório. É só aqui. -->
-[site]: https://SEU-USUARIO.github.io/primeira-marcha/
-[app]: https://SEU-USUARIO.github.io/primeira-marcha/app/
+[site]: https://stdmedoth.github.io/Primeira-Marcha/
+[app]: https://stdmedoth.github.io/Primeira-Marcha/app/
