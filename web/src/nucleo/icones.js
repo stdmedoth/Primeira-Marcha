@@ -1,5 +1,6 @@
 // Ícones de traço, 24 por 24. Uso: ic('casa') ou ic('casa', 18).
 const D = {
+  lampada: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.7.600 1 1.300 1 2.100h5c0-.8.300-1.500 1-2.100A6 6 0 0012 3z"/>', volante: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M3.500 10l6 1M20.500 10l-6 1M12 14.500V21"/>', alerta: '<path d="M12 4l9 16H3zM12 10v4.500M12 17.300v.2"/>',
   raio: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>', caderno: '<path d="M7 3h12v18H7zM4 7h4M4 12h4M4 17h4M11 8l4 4M15 8l-4 4M11 16h5"/>',
   casa: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', livro: '<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19"/>',
   alvo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/>', grade: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>', barras: '<path d="M5 20v-7M12 20V5M19 20v-11"/>',

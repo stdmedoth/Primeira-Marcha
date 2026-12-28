@@ -5,6 +5,7 @@ import { conta, PONTOS } from '../nucleo/progresso.js'
 import { prepara, corpo, retorno, mistura } from '../nucleo/pergunta.js'
 import { medalha } from '../nucleo/icones.js'
 import { boneco } from '../nucleo/elenco.js'
+import { aula } from '../nucleo/aula.js'
 import { som } from '../nucleo/som.js'
 import { confetti } from '../nucleo/fx.js'
 import { CONFIG } from '../../app.config.mjs'
@@ -22,7 +23,7 @@ export function lista(U) {
   V.lista = () => {
     if (L.fim) return fim()
     const e = L.Q[L.i], pct = (L.i + (e.res != null ? 1 : 0)) / L.Q.length * 100, naoSei = e.res == null && e.p.t === 'digitar'
-    return `<div class="bar">${btnIc('back', 'x', 'Sair')}${U.pista(pct)}</div><article class="face"><p class="tag">${esc(L.tit)}, ${e.volta ? 'de novo' : `${L.i + 1} de ${L.n}`}</p>${corpo(e)}${retorno(e, quem(e))}</article><footer class="foot">${e.res != null ? '<button class="cta wide" data-a="lisSegue">Continuar</button>' : naoSei ? '<button class="cta wide" data-a="exDigita">Conferir</button>' : ''}</footer>`
+    return `<div class="bar">${btnIc('back', 'x', 'Sair')}${U.pista(pct)}</div><article class="face"><p class="tag">${esc(L.tit)}, ${e.volta ? 'de novo' : `${L.i + 1} de ${L.n}`}</p>${corpo(e)}${retorno(e, quem(e))}</article><footer class="foot">${e.res != null ? `${!e.res && licao.has(e.p.licao) ? `<button class="ghost" data-a="lisAula">Rever a aula</button>` : ''}<button class="cta wide" data-a="lisSegue">Continuar</button>` : naoSei ? '<button class="cta wide" data-a="exDigita">Conferir</button>' : ''}</footer>`
   }
   U.exercicios('lista', {
     atual: () => L && !L.fim ? L.Q[L.i] : null,
@@ -47,6 +48,7 @@ export function lista(U) {
   }
   U.saidas.lista = () => false // sair no meio de uma lista não perde nada: cada resposta já foi guardada
   Object.assign(A, {
+    lisAula: () => { const l = licao.get(L.Q[L.i].p.licao); U.sheet(`<div class="aula">${l.passos.filter(p => p.t === 'aula').map(p => `<h1>${esc(p.titulo)}</h1>${aula(p.txt)}`).join('')}</div><button class="cta wide" data-a="closeSheet">Voltar à pergunta</button>`) },
     desafio: id => { const l = licao.get(id); if (!U.livre(l.curso, l.n)) return go('premium'); U.abreLista('desafio', 'Desafio', sorteia(daLicao(id), N), id) },
     revisar: () => U.abreLista('revisao', 'Seus erros', paraHoje(existe).slice(0, 20)),
     erros: () => U.abreLista('erros', 'Adiantando', erradas(existe).slice(0, 20)),

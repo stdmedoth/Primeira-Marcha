@@ -1,5 +1,5 @@
 // Guarda o app para abrir sem internet. A rede vem primeiro, para a versão nova chegar logo.
-const CAIXA = 'app-5571ea0afb', ARQ = ['./', 'manifesto.webmanifest', 'icone-192.png', 'icone-512.png']
+const CAIXA = 'app-58a325224c', ARQ = ['./', 'manifesto.webmanifest', 'icone-192.png', 'icone-512.png']
 addEventListener('install', e => e.waitUntil(caches.open(CAIXA).then(c => c.addAll(ARQ)).then(() => skipWaiting())))
 addEventListener('activate', e => e.waitUntil(caches.keys().then(K => Promise.all(K.filter(k => k.startsWith('app-') && k !== CAIXA).map(k => caches.delete(k)))).then(() => clients.claim())))
 addEventListener('fetch', e => {

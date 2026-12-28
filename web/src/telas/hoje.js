@@ -15,7 +15,7 @@ export function hoje(U) {
   function agora() {
     if (cfg.sim) return { t: 'Continuar o simulado', a: 'simSegue', sub: `Você parou na questão ${cfg.sim.i + 1} de ${cfg.sim.ids.length}.`, fala: 'Seu simulado ficou aberto. O relógio não para!' }
     const r = paraHoje(existe).length; if (r) return { t: `Revisar ${pl(Math.min(r, 20), 'erro', 'erros')}`, a: 'revisar', sub: 'Voltaram hoje, na hora certa de lembrar.', fala: 'Seus erros voltaram. Hoje eles viram acertos.' }
-    const l = proxima(); if (l) return { t: esc(l.titulo), a: 'licao', v: l.id, l, sub: `${esc(l.curso.titulo)}, ${l.min} minutos`, fala: db.prog.size ? 'A próxima lição é curta. Bora?' : l.curso.fala }
+    const l = proxima(); if (l) return { t: esc(l.titulo), a: 'licao', v: l.id, l, sub: `${esc(l.curso.titulo)}, ${l.min} minutos`, fala: db.prog.size ? 'A próxima lição está pronta. Bora?' : l.curso.fala }
     const m = LICOES.find(x => db.prog.get(x.id)?.feita && !db.prog.get(x.id)?.medalha); if (m) return { t: `Medalha: ${esc(m.titulo)}`, a: 'desafio', v: m.id, l: m, sub: '10 perguntas', fala: 'Falta a medalha desta aqui.' }
     return { t: 'Fazer um simulado', a: 'tab', v: 'simulado', sub: `${CONFIG.prova.questoes} questões, como na prova`, fala: 'Você viu tudo. Agora é treinar como na prova.' }
   }

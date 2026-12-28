@@ -4,6 +4,7 @@ import { esc, rich, same } from './render.js'
 import { figura } from '../conteudo/figuras.js'
 import { boneco } from './elenco.js'
 import { calm } from './fx.js'
+import { TEORIA } from './aula.js'
 
 export const mistura = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
 const fig = (f, mov) => f ? `<div class="figura">${figura(f, mov && !calm())}</div>` : '', ou = x => x.startsWith('fig:') ? figura(x.slice(4)) : esc(x)
@@ -17,7 +18,7 @@ export function prepara(p) {
   if (p.t === 'pares') { e.esq = mistura(p.pares.map(x => x[0])); e.dir = mistura(p.pares.map(x => x[1])); e.ok = []; e.sel = null; e.err = 0 }
   return e
 }
-export const exercicio = p => p.t !== 'texto'
+export const exercicio = p => !TEORIA.has(p.t)
 const cls = (e, x, certa) => e.res == null ? '' : x === certa ? 'ok' : x === e.dada ? 'no' : ''
 
 /** O miolo do exercício: enunciado, figura e respostas. Depois de respondido, os botões ficam onde estavam. */

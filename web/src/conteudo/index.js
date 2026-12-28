@@ -22,5 +22,5 @@ export const LICOES = CURSOS.flatMap(c => c.unidades.flatMap((u, n) => u.licoes.
 export const licao = new Map(LICOES.map(l => [l.id, l]))
 /** Os exercícios das lições também podem ir para o caderno de erros. O id sai do texto: mudou o enunciado, é outra pergunta. */
 const marca = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36) }
-for (const l of LICOES) for (const p of l.passos) if (p.t !== 'texto') { p.id = `passo-${l.id}-${marca(p.q + JSON.stringify(p.certa ?? p.itens ?? p.pares) + (p.fig || ''))}`; p.licao = l.id; questao.set(p.id, p) }
+for (const l of LICOES) for (const p of l.passos) if (!['texto', 'aula', 'resumo'].includes(p.t)) { p.id = `passo-${l.id}-${marca(p.q + JSON.stringify(p.certa ?? p.itens ?? p.pares) + (p.fig || ''))}`; p.licao = l.id; questao.set(p.id, p) }
 export const daLicao = id => QUESTOES.filter(q => q.licao === id)

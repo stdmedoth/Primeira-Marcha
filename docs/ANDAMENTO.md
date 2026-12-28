@@ -3,7 +3,7 @@
 ## Feito (27/12/2026)
 
 - Conteúdo completo da prova teórica: 6 cursos, 53 lições, 542 perguntas próprias. Veja `MAPA.md`.
-- Teoria passo a passo: uma ideia por tela, dita pelo personagem da unidade, e exercício logo depois.
+- Teoria completa: 150 aulas (cerca de 21 mil palavras), com porquês, exemplos e exceções, e perguntas depois de cada uma. No fim da lição, resumo e 4 perguntas do banco, sem consulta. De qualquer erro dá para reler a aula.
 - 139 desenhos de placas, traçados dos desenhos do Anexo II (`web/importa/placas.py`), e catálogo com 135.
 - Figuras novas: faixas no chão, gestos do agente e do condutor, luzes do painel.
 - Um responsável por módulo: Nina (placas), Caio (circulação), Gil (defensiva), Vera (infrações), Dora (socorro) e Seu Raul (o carro).

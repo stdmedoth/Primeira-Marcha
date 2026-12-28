@@ -1,5 +1,9 @@
 // Atalhos para escrever menos nas lições e no banco. Cada um devolve o formato explicado em docs/2-CONTEUDO.md.
 export const T = (titulo, txt, fig) => ({ t: 'texto', titulo, txt, fig })
+/** Aula: teoria completa, com subtítulos, figuras e destaques. O formato está em docs/2-CONTEUDO.md. */
+export const AULA = (titulo, txt) => ({ t: 'aula', titulo, txt: txt.trim() })
+/** O que levar da lição. Vem antes das perguntas finais. */
+export const RESUMO = itens => ({ t: 'resumo', itens })
 export const P = (q, certa, erradas, ex, fig) => ({ t: 'pergunta', q, certa, erradas, ex, fig })
 export const VF = (q, certa, ex, fig) => ({ t: 'vf', q, certa, ex, fig })
 export const QUAL = (q, figs, certa, ex) => ({ t: 'toque', q, figs, certa, ex })

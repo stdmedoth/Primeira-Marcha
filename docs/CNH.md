@@ -49,7 +49,7 @@ A Senatran não publicou quantas questões de cada módulo caem na prova. O simu
 ## Onde dá para ser melhor
 
 1. **Abrir e estudar.** Sem login, sem gov.br, sem internet. A primeira lição em menos de um minuto.
-2. **Lição curta em vez de vídeo.** Uma ideia por tela, com pergunta logo depois.
+2. **Aula escrita em vez de vídeo.** Teoria completa, com perguntas depois de cada parte.
 3. **Memória.** O que você errou volta na hora certa. O oficial passa o conteúdo uma vez.
 4. **Placa se aprende olhando.** Catálogo com busca, treino por figura e diferença entre placas parecidas.
 5. **Situação, e não decoreba.** Cruzamentos desenhados: quem passa primeiro?

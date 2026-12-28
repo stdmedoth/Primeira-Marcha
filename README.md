@@ -2,7 +2,7 @@
 
 [![Primeira Marcha: a teoria da prova da CNH, um passo de cada vez](docs/img/capa.png)][site]
 
-**Estude para a prova teórica da CNH em lições de poucos minutos.**<br>
+**Estude para a prova teórica da CNH com a teoria explicada de verdade.**<br>
 Sem cadastro, sem anúncios e sem internet.
 
 ### [Abrir o app no navegador][app] · [Baixar para Android](../../releases/latest) · [Conhecer o site][site]
@@ -13,11 +13,11 @@ Sem cadastro, sem anúncios e sem internet.
 
 A maioria dos apps para a prova da CNH é um simulado atrás do outro. Você decora respostas, mas não entende a regra.
 
-Aqui é o contrário: **uma ideia por tela**, explicada em poucas linhas, com um exercício logo depois. Se a dúvida é quem passa no cruzamento, os carros andam na sua frente, na ordem certa.
+Aqui é o contrário. Cada lição tem **duas ou três aulas completas**, com o porquê da regra, exemplos, exceções e figuras. Depois de cada aula vêm perguntas sobre ela. Errou? Um toque leva de volta à explicação. No fim, um resumo e quatro perguntas sem consulta mostram o que ficou.
 
 ![Uma lição do app: o instrutor Caio explica quem passa primeiro no cruzamento, os carros andam na ordem certa e vem uma pergunta](docs/img/demo.gif)
 
-- **53 lições**, de 4 a 7 minutos
+- **150 aulas** em 53 lições, de 5 a 8 minutos cada
 - **542 perguntas** próprias, cada uma com o porquê da resposta e a fonte
 - **135 placas** em um catálogo com busca
 - **Simulado** com 30 questões, relógio e resultado por tema

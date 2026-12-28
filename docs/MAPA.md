@@ -1,6 +1,6 @@
 # Mapa do conteúdo
 
-Cada lição ensina em passos curtos, com exercício logo depois. O número é o de perguntas no banco.
+Cada lição tem de duas a quatro aulas, com perguntas depois de cada uma, um resumo e 4 perguntas finais. O número é o de perguntas no banco.
 
 ## Placas e sinais
 

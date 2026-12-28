@@ -27,9 +27,13 @@ export default {
 
 As cores que combinam: `#FF7A5C` `#FFC445` `#62D292` `#58C9DC` `#8FA4FF` `#C2A0FF` `#FF9CC7`. O texto por cima delas é escuro.
 
-## Os sete tipos de passo
+## Os passos
+
+A lição é feita de **aulas**, cada uma seguida das perguntas sobre ela, e termina com um **resumo**. Depois dele, o app sorteia sozinho 4 perguntas do banco.
 
 ```js
+{ t: 'aula', titulo: 'Quem passa', txt: `...` }
+{ t: 'resumo', itens: ['uma frase', 'outra', 'outra'] }
 { t: 'texto', titulo: 'Amarelo é aviso', fig: 'A-18', txt: 'Texto com **negrito**.\n\n- lista\n- lista' }
 { t: 'pergunta', q: '', fig: 'R-1', certa: '', erradas: ['', '', ''], ex: 'por que a certa é certa' }
 { t: 'vf', q: 'Uma afirmação.', certa: false, ex: '' }
@@ -45,13 +49,28 @@ A ordem das alternativas é sorteada: nunca escreva "a primeira opção" nem "to
 
 ## Uma boa lição
 
-- De 5 a 10 passos, uns 4 minutos. **Uma ideia por passo.**
+- Duas ou três aulas, de 120 a 300 palavras cada, com 1 a 4 perguntas depois de cada uma. O `confere.mjs` acusa aula sem pergunta e avisa de aula rasa.
+- O dono quer **profundidade**: a regra, o motivo, um exemplo concreto, a exceção e o erro comum. Uma frase por tela não ensina.
 - Comece pelo que a pessoa reconhece e termine no que ela erra.
-- No máximo dois textos seguidos. Ensinou, perguntou.
-- Texto curto: até umas 60 palavras por passo. Frase curta, palavra comum, "você".
+- Quebre com subtítulos, figuras e destaques. Frase curta, palavra comum, "você".
 - Explique o **motivo** da regra. Quem entende o motivo não decora.
 - Só pergunte o que já foi ensinado na lição.
 - Use figura quando ela ajuda a entender, e não para enfeitar.
+
+### Como escrever a aula
+
+```
+Parágrafo normal, com **negrito**, listas com "- " e tabelas com "|".
+
+## Subtítulo
+[[A-14|legenda]] [[A-15|legenda]]
+> Por quê: o motivo da regra.
+> Exemplo: uma situação concreta.
+> Cuidado: a exceção ou o erro comum.
+> Na prova: como isso costuma ser cobrado.
+```
+
+Cada destaque fica em uma linha só. As figuras ficam em uma linha própria. No código, use o atalho `AULA('título', \`texto\`)` e `RESUMO(['...'])`.
 
 ## Banco de perguntas
 

@@ -25,6 +25,13 @@ def responde(g):
         B = g.locator('[data-a=exResp]'); (B.nth(SABE[q]) if q in SABE and isinstance(SABE[q], int) and SABE[q] < B.count() else B.nth(random.randrange(B.count()))).click()
     if g.locator('.verdict strong').count(): SABE[q] = g.locator('.verdict strong').first.inner_text()
 
+def segue(g):
+    """Lê a aula até o fim, como a pessoa faria, e avança."""
+    if g.locator('[data-a=licLe]').count():
+        larg = g.evaluate("document.documentElement.scrollWidth - innerWidth"); assert larg <= 0, 'aula mais larga que a tela: ' + g.inner_text('.aula h1')
+        g.evaluate("scrollTo({ top: 1e6, behavior: 'instant' })"); g.locator('[data-a=licLe]', has_text='praticar').wait_for(timeout=3000); g.click('[data-a=licLe]')
+    else: g.click('[data-a=licSegue]')
+
 def teste(g, foto):
     def cabe(c, i):
         """A teoria precisa caber na tela sem rolar: texto e botão Continuar."""
@@ -34,12 +41,12 @@ def teste(g, foto):
     g.click('nav [data-v=aprender]'); foto('aprender'); g.locator('.curso').first.click(); foto('curso'); g.locator('.node').first.click(); tipos = set()
     for i in range(150):
         if g.locator('.end').count(): break
-        tipo = g.evaluate("document.querySelector('.read') ? 'texto' : document.querySelector('.figs') ? 'toque' : document.querySelector('.ordem') ? 'ordenar' : document.querySelector('.pares') ? 'pares' : document.querySelector('#exin') ? 'digitar' : document.querySelector('.duas') ? 'vf' : 'pergunta'")
+        tipo = g.evaluate("document.querySelector('.face.aula') ? document.querySelector('.leva') ? 'resumo' : 'aula' : document.querySelector('.read') ? 'texto' : document.querySelector('.figs') ? 'toque' : document.querySelector('.ordem') ? 'ordenar' : document.querySelector('.pares') ? 'pares' : document.querySelector('#exin') ? 'digitar' : document.querySelector('.duas') ? 'vf' : 'pergunta'")
         if tipo not in tipos: foto('licao-' + tipo)
-        if tipo != 'texto':
+        if tipo not in ('texto', 'aula', 'resumo'):
             responde(g); assert g.locator('.verdict').count(), 'respondeu e não apareceu o motivo: ' + tipo
             if tipo not in tipos: foto('licao-' + tipo + '-depois')
-        tipos.add(tipo); g.click('[data-a=licSegue]')
+        tipos.add(tipo); segue(g)
     foto('licao-fim'); g.click('[data-a=desafio]')
     for i in range(10):
         responde(g)
@@ -55,13 +62,13 @@ def teste(g, foto):
             for _ in range(150):
                 if g.locator('.end').count(): break
                 if g.locator('.read').count(): cabe(c, i)
-                if g.locator('.read').count() == 0:
+                if g.locator('.read, .face.aula').count() == 0:
                     t = 'ordenar' if g.locator('.ordem').count() else 'pares' if g.locator('.pares').count() else 'digitar' if g.locator('#exin').count() else 'outro'
                     if t != 'outro' and t not in tipos: foto('licao-' + t)
                     responde(g)
                     if t != 'outro' and t not in tipos: foto('licao-' + t + '-depois')
                     tipos.add(t)
-                g.click('[data-a=licSegue]')
+                segue(g)
             g.click('.end [data-a=back]')
         g.click('.bar [data-a=back]')
     g.click('nav [data-v=simulado]'); foto('simulado'); g.click('[data-a=simNovo]'); foto('prova'); n = int(g.inner_text('[data-a=simGrade]').split('/')[1])
